@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Layout</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px; 
+        }
+
+        .bg-light {
+            background-color: #a4b4f5; 
+        }
+
+        .bg-dark {
+            background-color: #4a3ece; 
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr; 
+            }
+            .span-2 {
+                grid-column: span 1; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <div class="box bg-light">01</div>
+        <div class="box bg-light">02</div>
+        <div class="box bg-light">03</div>
+
+        <div class="box bg-dark span-2">04</div>
+        <div class="box bg-light">05</div>
+
+        <div class="box bg-light">06</div>
+        <div class="box bg-dark span-2">07</div>
+    </div>
+
+</body>
+</html>
